@@ -1,0 +1,17 @@
+[Unit]
+Description=GDFZ maintenance notice
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/gdfz/maintenance
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+ExecStart=/usr/bin/env node hold.mjs
+Restart=always
+RestartSec=3
+User=www-data
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

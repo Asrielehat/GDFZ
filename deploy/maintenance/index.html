@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>维护中 · 广附漫游</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#6f8ea6;color:#1d3344;font:15px "Microsoft YaHei UI","PingFang SC",sans-serif}
+#campus{position:fixed;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:center 42%;filter:blur(16px) saturate(1.06);transform:scale(1.04)}
+.veil{position:fixed;inset:0;background:linear-gradient(#13293633,#0d223388);pointer-events:none}
+.stage{position:relative;z-index:1;min-height:100%;display:grid;place-items:center;padding:28px 16px 56px}
+.notice{width:min(520px,92vw);color:#1d3344;background:#f3efe6;border:3px solid #1d3b52;border-radius:8px;box-shadow:0 16px 40px #10243366,inset 0 0 0 1px #d8c7a4}
+.notice header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#1d3b52;border-bottom:3px solid #c4a46a;color:#f7f1e4}
+.notice img{width:42px;height:42px;border-radius:50%;background:#000}
+.notice small{display:block;font-size:12px;letter-spacing:.18em;font-weight:600}
+.notice h1{margin:3px 0 0;font-size:22px;letter-spacing:.28em;font-weight:700}
+.box{margin:14px 16px 16px;padding:16px 16px 14px;background:#fffdf8;border:2px solid #8d7a58;border-radius:4px;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #efe4cf}
+.box p{margin:0 0 10px;font-size:15px;line-height:1.75}
+.box p:last-child{margin:0}
+.lead{font-size:16px;font-weight:700;color:#1d3b52}
+#credit,#beian{position:fixed;left:50%;transform:translateX(-50%);color:#ffffffb8;font-size:10px;text-decoration:none;text-shadow:0 1px 3px #132936aa;z-index:2;white-space:nowrap}
+#credit{bottom:24px}
+#beian{bottom:8px}
+#credit a{color:inherit}
+@media(max-width:760px){
+  #campus{filter:blur(12px) saturate(1.06);object-position:center 38%}
+  .notice h1{font-size:20px}
+  .box p{font-size:14px}
+  #credit{white-space:normal;width:calc(100vw - 24px);text-align:center;bottom:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  #campus{filter:blur(14px) saturate(1.04)}
+}
+</style>
+</head>
+<body>
+<img id="campus" src="./campus.jpg" alt="">
+<div class="veil"></div>
+<main class="stage">
+  <article class="notice" aria-labelledby="title">
+    <header>
+      <img src="./badge.png" alt="广州大学附属中学校徽">
+      <div>
+        <small>广附 · 大学城校区</small>
+        <h1 id="title">维护中</h1>
+      </div>
+    </header>
+    <div class="box">
+      <p class="lead">现在正在维护中，开放时间未知。</p>
+      <p>不准偷偷带手机在学校玩</p>
+      <p>欢迎提 PR，也可以提 Issue。</p>
+    </div>
+  </article>
+</main>
+<p id="credit">正门照片：Jasonjiang.1998，<a href="https://commons.wikimedia.org/wiki/File:Main_Gate_of_HEMC_Campus,_High_School_Affiliated_To_Guangzhou_University_20251025.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>，已虚化</p>
+<a id="beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026199168号-1</a>
+</body>
+</html>

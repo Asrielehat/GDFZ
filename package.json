@@ -1,0 +1,19 @@
+{
+  "name": "gdfz-campus",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node walk/build.mjs",
+    "uniforms": "node walk/uniforms.mjs",
+    "start": "node server/campus.mjs",
+    "test": "node walk/check.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.56.1"
+  }
+}

@@ -1,0 +1,8 @@
+.reference/
+*.blend[0-9]*
+__pycache__/
+node_modules/
+.work/
+data/
+*.zip
+

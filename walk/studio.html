@@ -1,0 +1,72 @@
+<dialog id="studio" aria-labelledby="studio-title">
+  <section id="portrait">
+    <svg class="scenery" aria-hidden="true" viewBox="0 0 420 620" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="air" x2="0" y2="1">
+          <stop stop-color="#75bbfa"/><stop offset=".62" stop-color="#dcf4ff"/><stop offset="1" stop-color="#fff6dd"/>
+        </linearGradient>
+        <linearGradient id="track" x2=".18" y2="1">
+          <stop stop-color="#eab092"/><stop offset="1" stop-color="#d57050"/>
+        </linearGradient>
+        <pattern id="windows" width="22" height="21" patternUnits="userSpaceOnUse">
+          <rect width="22" height="21" fill="#fffcf0"/><path d="M1 5h18v12H1z" fill="#95b7d2"/><path d="M10 5v12" stroke="#fffcf0"/>
+        </pattern>
+        <g id="trees">
+          <path d="M-14 414v-93l24-22 35 8 11 24 23-2 21 17 5 47 25-9 38 21v36h-182Z" fill="#79b79a"/>
+          <path d="M-14 351l40-28 36 31 2 43 45-10 52 43H-14z" fill="#409486"/>
+          <path d="M-5 390l28-10 47 40 28-8 34 14H0z" fill="#26797a"/>
+        </g>
+      </defs>
+      <path fill="url(#air)" d="M0 0H420V620H0Z"/>
+      <g fill="#fff" opacity=".65">
+        <path d="M0 158q31-32 61-2 39-9 58 21H0Z"/>
+        <path d="M262 122q9-21 39-18 24-39 59-13 29-20 60-6v37Z"/>
+        <path d="M325 234q18-18 38-13 22-38 57-21v34Z"/>
+      </g>
+      <path d="M84 115q7-4 13 1 3-10 11-10m-1-13q5-3 10 1 2-7 8-8" fill="none" stroke="#4c92c0" stroke-width="2" stroke-linecap="round"/>
+      <g opacity=".82">
+        <path d="M22 241Q210 328 398 241V428H22Z" fill="url(#windows)"/>
+        <path d="M29 252V417m362-165V417" stroke="#d98a72" stroke-width="26"/>
+        <path d="M19 221Q210 316 401 221M19 246Q210 341 401 246M49 235V425M91 251V425M134 261V425M371 235V425M329 251V425M286 261V425" fill="none" stroke="#fffdf1" stroke-width="7"/>
+        <path d="M15 218Q210 313 405 218" fill="none" stroke="#a2b8ca" stroke-width="2"/>
+      </g>
+      <use href="#trees"/><use href="#trees" transform="translate(420 4) scale(-1 1)"/>
+      <path fill="#9bc492" d="M0 420H420V620H0Z"/>
+      <path fill="url(#track)" d="M0 459Q175 431 420 463V620H0Z"/>
+      <path d="M0 459Q175 431 420 463M0 478Q148 441 420 487M0 519Q166 454 420 534M0 595Q142 466 420 612" stroke="#fff7df" opacity=".83" stroke-width="3" fill="none"/>
+    </svg>
+    <div class="school"><span id="schoolmark"></span>广附 · 大学城校区</div>
+    <div class="contact"></div>
+    <canvas id="doll" aria-label="拖动旋转角色，或按左右方向键" tabindex="0"></canvas>
+    <div id="rotation"><button type="button" title="向左转" aria-label="向左转">‹</button><span>拖动旋转</span><button type="button" title="向右转" aria-label="向右转">›</button></div>
+  </section>
+  <form id="editing">
+    <div class="studio-head">
+      <h2 id="studio-title" tabindex="-1" autofocus>创建角色</h2>
+      <button id="shuffle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="12" cy="12" r="1.6"/></svg>随机搭配</button>
+      <button id="dismiss" type="button" aria-label="取消编辑">×</button>
+    </div>
+    <div class="fields">
+      <div><label for="nickname">昵称</label>
+        <div class="namebox">
+          <input id="nickname" placeholder="输入昵称" maxlength="32" autocomplete="off" spellcheck="false" aria-describedby="name-count">
+          <span id="name-count"></span>
+        </div>
+      </div>
+      <fieldset><legend>校服</legend><div id="outfit" class="picks"></div></fieldset>
+      <fieldset><legend>发型</legend><div id="hair" class="picks"></div></fieldset>
+      <div class="split">
+        <fieldset><legend>发色</legend><div id="color" class="tones"></div></fieldset>
+        <fieldset><legend>肤色</legend><div id="skin" class="tones"></div></fieldset>
+      </div>
+      <div class="split">
+        <fieldset><legend>书包</legend><div id="bag" class="tones"></div></fieldset>
+        <label id="eyewear">眼镜 <input id="specs" type="checkbox"><span></span></label>
+      </div>
+    </div>
+    <div class="save-area">
+      <button id="save" type="submit">保存并进入校园</button>
+      <div id="local-note" role="status">角色保存在当前浏览器</div>
+    </div>
+  </form>
+</dialog>

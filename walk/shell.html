@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>广附漫游 · 大学城校区</title>
+<!--license-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#88c0e5;color:white;font:15px "Microsoft YaHei UI","PingFang SC",sans-serif;user-select:none;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;transition:background .2s}
+button:focus-visible{outline:3px solid #ffcb5b;outline-offset:3px}
+#view{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+header{position:fixed;inset:0 0 auto;display:flex;align-items:center;padding:24px 30px 46px;gap:14px;pointer-events:none;background:linear-gradient(#132c4255,transparent)}
+header section{text-shadow:0 1px 5px #142e466b}
+small{font-size:12px;letter-spacing:.18em;font-weight:600}
+h1{font-size:23px;margin:3px 0 0;letter-spacing:.055em}
+.mark{width:46px;height:50px;filter:drop-shadow(0 2px 3px #17344833)}
+nav{pointer-events:auto;display:flex;gap:10px;margin-left:auto}
+#online:not([hidden])+nav,#online:not([hidden])+#admin-toggle{margin-left:10px}
+nav button,dialog button.close{border-radius:50%;width:43px;height:43px;display:grid;place-items:center;color:#1c384a;box-shadow:0 2px 10px #18344921;background:#ffffffed}
+button:hover{background:#ffdf9d}
+nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+footer{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#132936c7;padding:10px 17px;display:flex;align-items:center;gap:17px;border:1px solid #ffffff2b;border-radius:12px;font-size:13px;white-space:nowrap;pointer-events:none}
+kbd{font:600 12px Arial,sans-serif;display:inline-block;padding:4px 7px;margin-right:6px;border-radius:5px;background:#fbfbf7;color:#243544}
+#radar{position:fixed;bottom:26px;left:28px;border:4px solid white;border-radius:50%;padding:0;overflow:hidden;box-shadow:0 3px 16px #142a424d}
+#radar:hover{border-color:#ffdf9d}
+#mini{display:block;width:142px;height:142px}
+#label{position:fixed;top:19%;left:50%;transform:translateX(-50%);background:#172f43dc;border-radius:9px;padding:10px 16px;pointer-events:none}
+dialog{width:min(500px,92vw);max-height:88dvh;background:#f8faf9;color:#193146;border:0;border-radius:20px;padding:22px;box-shadow:0 18px 56px #12273d40;touch-action:pan-y}
+dialog::backdrop{background:#112c4561;backdrop-filter:blur(5px)}
+dialog h2{font-size:21px;margin:0 0 16px}
+dialog button.close{position:absolute;right:16px;top:14px;width:32px;height:32px;font-size:23px}
+#plan{width:100%;max-height:42dvh;object-fit:contain;border-radius:10px;display:block}
+#stops{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+#stops button{background:#e4ecee;font-size:14px;font-weight:600;border-radius:8px;padding:11px 2px}
+#stops button:hover{background:#f3d9bc}
+#pad{display:none;position:fixed;bottom:36px;left:32px;width:112px;height:112px;background:#18324b44;border:2px solid #fffc;border-radius:50%;touch-action:none}
+#pad span{display:block;border-radius:50%;width:48px;height:48px;background:#fff;box-shadow:0 1px 5px #1325385e;pointer-events:none}
+@media(pointer:coarse),(max-width:760px){
+ header{padding:16px 14px 33px;gap:8px}.mark{width:34px;height:39px}nav{gap:6px}nav button{width:36px;height:36px}
+ h1{font-size:17px}small{font-size:10px}footer,#radar{display:none}#pad{display:grid;place-items:center}
+}
+@media(max-height:540px){#mini{width:96px;height:96px}#radar{left:16px;bottom:16px}footer{bottom:10px}}
+/*studio*/
+</style>
+<canvas id="view" aria-label="校园三维漫游，拖动转动视角"></canvas>
+<header>
+  <img class="mark" alt="广州大学附属中学校徽" src="data:image/png;base64,/*emblem*/">
+  <section><small>广附 · 大学城校区</small><h1 id="place">国医西路正门</h1></section>
+  <p id="online" hidden>单机漫游</p>
+  <button type="button" id="admin-toggle" hidden>管理</button>
+  <nav>
+    <button id="wardrobe" aria-label="编辑角色" title="编辑角色 (P)"><svg viewBox="0 0 24 24"><path d="m8 3-6 3 2 5 3-1v11h10V10l3 1 2-5-6-3q-4 6-8 0Z"/></svg><span id="user"></span></button>
+    <button id="map" title="校园地图与快速到达 (M)" aria-label="校园地图"><svg viewBox="0 0 24 24"><path d="M2.5 5 9 2.5l6 3 6.5-2v16L15 22l-6-3-6.5 2zM9 2.5V19M15 5.5V22"/></svg></button>
+    <button id="person" title="切换视角 (C)" aria-label="切换视角"><svg viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.6"/></svg></button>
+    <button id="reset" title="回到正门 (R)" aria-label="回到正门"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1.5 7"/></svg></button>
+  </nav>
+</header>
+<button id="radar" title="展开地图 (M)" aria-label="展开地图"><canvas id="mini" width="320" height="320"></canvas></button>
+<footer><span><kbd>W A S D</kbd>移动</span><span><kbd>空格</kbd>跳跃</span><span><kbd>Shift</kbd>跑步</span><span>拖动转向</span><span><kbd>C</kbd>视角</span><span><kbd>M</kbd>地图</span><span><kbd>Enter</kbd>聊天</span></footer>
+<div id="pad"><span></span></div>
+<button type="button" id="jump" aria-label="跳跃"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V3m-6 6 6-6 6 6M5 21h14"/></svg>跳跃</button>
+<div id="label" role="status">正在载入校园…</div>
+<a id="beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026199168号-1</a>
+<div id="tags" hidden></div>
+<div id="bubbles" hidden></div>
+<button type="button" id="chat-toggle" hidden>聊天</button>
+<section id="chat" hidden>
+  <div class="chat-head">
+    <b>校园聊天</b>
+    <button type="button" id="chat-hide" aria-label="隐藏聊天">隐藏</button>
+  </div>
+  <ol id="chat-log" aria-live="polite"></ol>
+  <form id="chat-form">
+    <input id="say" maxlength="60" autocomplete="off" placeholder="输入后发送" aria-label="校园聊天">
+    <button type="submit">发送</button>
+  </form>
+</section>
+<dialog id="notice" aria-labelledby="notice-title">
+  <h2 id="notice-title" tabindex="-1">公告</h2>
+  <div class="notice-box" tabindex="0" role="document" aria-label="公告内容">
+    <p class="notice-heading">界面怎么用</p>
+    <p class="notice-sub">电脑</p>
+    <p><kbd>W A S D</kbd> 或方向键上下移动，按住 <kbd>Shift</kbd> 跑步，<kbd>空格</kbd> 跳跃。</p>
+    <p>拖动画面，或用左右方向键转动镜头。滚轮可以拉近、拉远。</p>
+    <p>右上角依次是改角色、开地图、切换视角、回到正门。也可按 <kbd>P</kbd>、<kbd>M</kbd>、<kbd>C</kbd>、<kbd>R</kbd>。</p>
+    <p class="notice-sub">手机</p>
+    <p>左下角摇杆移动，拖动画面转向，右下角按钮跳跃。</p>
+    <p>右上角同样可以改角色、打开地图、切换视角、回到正门。</p>
+    <p class="notice-sub">联机和聊天</p>
+    <p>右上角会显示现在有多少人在校园。走近以后，才能看到别人的昵称。</p>
+    <p>按 <kbd>Enter</kbd> 或点「聊天」说话。新消息在聊天栏底部，也会从角色头顶向上冒出来。</p>
+    <p>点「隐藏」可以收起聊天。别人说话时，按钮上会显示未读数量。</p>
+    <p>脏话和敏感词不能发送，也不能用作昵称。</p>
+  </div>
+  <button type="button" id="notice-ok">确定</button>
+</dialog>
+<dialog id="shout" aria-labelledby="shout-title">
+  <p id="shout-title">校园通知</p>
+  <p id="shout-text"></p>
+  <button type="button" id="shout-ok">知道了</button>
+</dialog>
+<dialog id="admin" aria-labelledby="admin-title">
+  <button class="close" type="button" aria-label="关闭管理">×</button>
+  <h2 id="admin-title" tabindex="-1">校园管理</h2>
+  <form id="admin-login">
+    <label for="admin-key">管理口令</label>
+    <input id="admin-key" type="password" autocomplete="current-password" maxlength="64">
+    <button type="submit">进入管理</button>
+  </form>
+  <div id="admin-panel" hidden>
+    <form id="admin-announce-form">
+      <label for="admin-announce">顶部通知</label>
+      <textarea id="admin-announce" maxlength="80" rows="3" placeholder="发出后所有人都会看到"></textarea>
+      <button type="submit">发送通知</button>
+    </form>
+    <section>
+      <h3>在线的人</h3>
+      <ul id="admin-players"></ul>
+    </section>
+    <section>
+      <h3>禁言名单</h3>
+      <ul id="admin-mutes"></ul>
+    </section>
+  </div>
+</dialog>
+<dialog id="atlas" aria-labelledby="maptitle">
+  <button class="close" aria-label="关闭地图">×</button>
+  <h2 id="maptitle" tabindex="-1" autofocus>校园地图</h2>
+  <div class="atlas-body">
+    <div class="campus-side">
+      <canvas id="plan" width="960" height="724"></canvas>
+      <div class="key"><b>➤</b> 我的位置 <i></i> 可进入的建筑</div>
+      <div id="stops"></div>
+    </div>
+    <div class="destinations">
+      <h3>场馆与宿舍</h3>
+      <p>可从入口步行探索，也能直接选择楼层。</p>
+      <div id="rooms"></div>
+    </div>
+  </div>
+</dialog>
+<!--studio-->
+<script type="application/octet-stream" id="model">/*campus*/</script>
+<script>/*bundle*/</script>
+</html>
