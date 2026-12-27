@@ -1,0 +1,21 @@
+<aside id="visual" hidden aria-labelledby="visual-title">
+  <div><b id="visual-title">光影与画质</b><button type="button" id="visual-close" aria-label="关闭光影与画质">×</button></div>
+  <p class="visual-label">校园时光</p>
+  <div id="moods" role="group" aria-label="校园时光">
+    <button type="button"><span></span>晴天</button>
+    <button type="button"><span></span>夕阳</button>
+    <button type="button"><span></span>夜景</button>
+  </div>
+  <p class="visual-label">画质</p>
+  <div id="qualities" role="group" aria-label="画质">
+    <button type="button">流畅</button><button type="button">标准</button><button type="button">高质量</button>
+  </div>
+  <button type="button" id="cinema">隐藏界面<span>H</span></button>
+  <p id="pixel-hint"></p>
+</aside>
+<button type="button" id="restore-hud" hidden>显示界面</button>
+<button type="button" id="lift-prompt" hidden></button>
+<dialog id="lift-dialog" aria-labelledby="lift-title">
+  <button type="button" class="close" aria-label="关闭电梯">×</button>
+  <h2 id="lift-title"></h2><p id="lift-text"></p><div id="floors"></div>
+</dialog>

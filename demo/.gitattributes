@@ -1,0 +1,11 @@
+# Generated shader strings, icon sheets and unified-diff context keep their original whitespace.
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.patch text eol=lf whitespace=-blank-at-eol
+GDFZ_walk.html linguist-generated=true whitespace=-blank-at-eol
+walk/portrait/thumbnails.js linguist-generated=true
+walk/portrait/wardrobe-icons.js linguist-generated=true
