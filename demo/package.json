@@ -1,0 +1,14 @@
+{
+  "name": "gdfz-campus-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node walk/build.mjs && node walk/portrait/build.mjs",
+    "start": "node server/campus.mjs",
+    "test": "node walk/check.mjs",
+    "icons": "node walk/portrait/contact.mjs icons && node walk/portrait/icons.mjs",
+    "check:routes": "node qa/core-routes.mjs && node qa/life-routes.mjs && node qa/east-routes.mjs",
+    "check:editor": "node qa/defaults.mjs && node qa/cursor-zoom.mjs && node qa/seams.mjs",
+    "check:relay": "node qa/compat.mjs --patch && node qa/stance.mjs"
+  }
+}

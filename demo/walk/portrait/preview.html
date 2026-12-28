@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>广附漫游 · 角色展台</title>
+<!--license-->
+<style>/*styles*/</style>
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="三维预览">
+    <canvas id="figure" tabindex="0" aria-label="拖动或按方向键旋转，滚轮缩放，双击切换近景"></canvas>
+    <header>
+      <div class="brand"><img src="data:image/png;base64,/*badge*/" alt="">广附漫游<span></span>角色展台</div>
+      <button id="rotate" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9c2-4 15-4 17 1.5S12 18 6 15m1.5-4L3 9l3-4"/></svg>自转</button>
+    </header>
+    <div id="tools">
+      <button id="three" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8.6 4v16M15.4 4v16"/></svg>三视图</button>
+      <button id="focus" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/></svg><span>看近景</span></button>
+      <button id="bones" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="6" r="2"/><path d="m6.7 14 9.5-7m-7.4 9.4 8.8-8.5"/></svg>骨骼</button>
+      <button id="wire" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12m9-5-9 5-9-5 9 15 9-15"/></svg>线框</button>
+    </div>
+    <div id="angle-labels" hidden><span>正面</span><span>侧面</span><span>背面</span></div>
+    <footer>
+      <div class="views" id="views" role="group" aria-label="视角">
+        <button>正面</button><button>侧面</button><button>背面</button>
+      </div>
+      <span class="hint">拖动旋转 · 滚轮缩放</span>
+      <button id="capture" title="保存当前渲染图" aria-label="保存渲染图"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    </footer>
+    <p id="fallback" hidden>浏览器未能启动 WebGL 2。可查看<a href="views/lineup.png">全身预览</a>和<a href="views/turn-girls.png">多角度近景</a>。</p>
+  </section>
+  <aside>
+    <div class="head">
+      <div class="title">
+        <div><h1 id="who">向阳</h1><p id="look-name"></p></div>
+        <nav id="edit-tools" aria-label="搭配管理">
+          <button id="mix" title="随机搭配" aria-label="随机搭配"><svg viewBox="0 0 24 24"><path d="M3 5h2c7 0 7 14 14 14h2m-4-4 4 4-4 4M3 19h2q3 0 5-4m4-6q2-4 5-4h2m-4-4 4 4-4 4"/></svg>随机</button>
+          <button id="pin" title="把这套造型保存在当前浏览器" aria-label="保存造型"><svg viewBox="0 0 24 24"><path d="M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-4Z"/></svg>保存</button>
+          <button id="reset" title="恢复当前角色的默认建模" aria-label="恢复默认建模"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.5 6"/></svg><span>恢复默认</span></button>
+        </nav>
+      </div>
+      <nav id="cast" aria-label="选择角色"></nav>
+      <nav id="tabs" role="group" aria-label="角色选项">
+        <button aria-pressed="true">造型</button><button aria-pressed="false">面部与身形</button><button aria-pressed="false">动作</button>
+      </nav>
+    </div>
+    <section class="choices">
+      <div id="dress-tab" class="tab-panel">
+      <fieldset><legend>校服</legend><div class="picks" id="outfit"></div></fieldset>
+      <fieldset><legend>发型</legend><div class="picks" id="hair"></div></fieldset>
+      <div class="row">
+        <fieldset><legend>发色</legend><div class="dots" id="color"></div></fieldset>
+        <fieldset><legend>肤色</legend><div class="dots" id="skin"></div></fieldset>
+      </div>
+      <div class="row">
+        <fieldset><legend>书包</legend><div class="dots" id="bag"></div></fieldset>
+        <fieldset><legend>眼镜</legend><button id="specs" role="switch" aria-label="眼镜" aria-checked="true"></button></fieldset>
+      </div>
+      <div class="row"><label>配饰<select id="trim"></select></label><label>鞋款<select id="shoe"></select></label></div>
+      <div class="row"><label>镜框<select id="frame"></select></label><label>包型<select id="pack"></select></label></div>
+      </div>
+      <div id="face-tab" class="tab-panel" hidden>
+        <div id="compare-tools" role="group" aria-label="观察五官">
+          <button type="button" id="try-specs">摘下眼镜</button>
+          <button type="button" id="try-quarter">转到 36°</button>
+          <button type="button" id="hold-original" aria-pressed="false">按住看原脸</button>
+        </div>
+        <div class="row"><label>面部风格<select id="look"></select></label><label>脸型<select id="face"></select></label></div>
+        <div class="row"><label>眼型<select id="eyes"></select></label><label>眉型<select id="brow"></select></label></div>
+        <details id="gaze-pane" hidden>
+          <summary>视线与唇形</summary>
+          <div class="gaze-sliders">
+            <label>左右视线<input id="lookX" type="range" min="-100" max="100" value="0"><output for="lookX"></output></label>
+            <label>上下视线<input id="lookY" type="range" min="-100" max="100" value="0"><output for="lookY"></output></label>
+            <label>嘴唇开合<input id="parted" type="range" min="0" max="100" value="0"><output for="parted"></output></label>
+          </div>
+          <div class="gaze-foot"><span>仅用于预览和模型导出</span><button type="button" id="gaze-reset">恢复平视闭口</button></div>
+        </details>
+        <div id="sculpt" role="group" aria-label="脸部微调"></div>
+        <div class="row"><label>体型<select id="build"></select></label><label>身高 <output id="height-label"></output><input type="range" id="height" min="150" max="188"></label></div>
+      <div class="row expressions" role="group" aria-label="面部表情">
+        <label>笑容<input type="range" min="0" max="100" value="0" id="smile"></label>
+        <label>闭眼<input type="range" min="0" max="100" value="0" id="blink"></label>
+      </div>
+      </div>
+      <div id="motion-tab" class="tab-panel" hidden>
+      <fieldset class="motion"><legend>动作预览</legend>
+        <div id="actions" class="views">
+          <button>站立</button><button>待机</button><button>行走</button><button>跑步</button><button>跳跃</button><button>蹲下</button><button>蹲走</button>
+        </div>
+        <div id="playhead" hidden><button id="pause" aria-label="暂停">Ⅱ</button><input aria-label="动作进度" type="range" id="scrub" min="0" max="1000" value="0"></div>
+      </fieldset>
+      <p id="motion-help">点击动作开始播放，拖动进度条逐帧检查。三视图会同步显示同一姿势。</p>
+      </div>
+    </section>
+    <div class="save">
+      <div class="finish">
+        <button id="export" aria-label="导出当前角色 GLB"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出 GLB</button>
+        <button id="wear">带入校园<svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
+      <div role="status" id="status">含所选造型、骨骼、表情与 6 段动作</div>
+    </div>
+  </aside>
+</main>
+<script>/*preview*/</script>
+</body>
+</html>
