@@ -1,0 +1,3 @@
+// Only these display names are accepted by the campus server. No permissions.
+export const titles=Object.freeze({study:'偷偷内卷',lunch:'干饭皇帝',warden:'宿管阿姨',late:'迟到惯犯',nightwalk:'广附夜行者',rain:'淋成落汤鸡',backrow:'最后一排的王',runner:'体育特长生',graduate:'毕业快乐',lake:'湖心小憩',jet:'航迹',places:'校园足迹',peak0:'初登岩顶',peak1:'争分夺秒',peak2:'云端漫步',geo:'地理通',director:'德育主任',hit:'眼疾手快',escape:'藏得漂亮',sweep:'一个不漏'});
+export const titleOf=id=>typeof id==='string'&&Object.hasOwn(titles,id)?titles[id]:'';

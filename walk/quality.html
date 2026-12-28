@@ -1,0 +1,42 @@
+<style>
+#quality{width:min(430px,92vw);max-height:88dvh;overflow:auto;padding:22px;color:#193146;background:#f8faf9;border:0;border-radius:20px;box-shadow:0 18px 56px #12273d40;touch-action:pan-y}
+#quality::backdrop{background:#112c4561;backdrop-filter:none}
+#quality h2{font-size:21px;margin:0 0 6px}
+#quality .quality-current{margin:0 0 12px;font-size:13px;color:#5f7889}
+#quality .quality-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+#quality .quality-option{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 4px;border-radius:10px;background:#e4ecee;color:#17374b;font-size:13px;font-weight:700;transition:background .2s,color .2s}
+#quality .quality-option b{font-size:19px;line-height:1.2}
+#quality .quality-option small{font-size:11px;font-weight:600;color:#6b8090}
+#quality .quality-option:hover{background:#ffdf9d;color:#17374b}
+#quality .quality-option.active{background:#17374b;color:#fff}
+#quality .quality-option.active small{color:#cfe2ed}
+#quality .quality-option.active:hover{background:#24516f;color:#fff}
+#quality .quality-notes{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:13px;line-height:1.6;color:#35566b}
+#quality .quality-notes li{display:grid;grid-template-columns:26px 1fr;gap:4px;align-items:start}
+#quality .quality-notes b{color:#17374b}
+#quality .quality-hint{margin:14px 0 0;font-size:12px;color:#6b8090}
+@media(max-width:480px){
+  header nav{gap:4px}
+  header nav button{width:30px;height:30px}
+  header nav svg{width:17px;height:17px}
+  #quality{padding:18px}
+  #quality h2{font-size:19px}
+  #quality .quality-options{gap:6px}
+}
+</style>
+<dialog id="quality" aria-labelledby="quality-title">
+  <button class="close" type="button" aria-label="关闭画质设置">×</button>
+  <h2 id="quality-title" tabindex="-1">画质设置</h2>
+  <p id="quality-current" class="quality-current">当前：--</p>
+  <div class="quality-options" role="group" aria-label="画质档位">
+    <button type="button" class="quality-option" data-quality="low" aria-pressed="false"><b>低</b><small>省电</small></button>
+    <button type="button" class="quality-option" data-quality="mobile" aria-pressed="false"><b>中</b><small>推荐</small></button>
+    <button type="button" class="quality-option" data-quality="high" aria-pressed="false"><b>高</b><small>画质</small></button>
+  </div>
+  <ul class="quality-notes">
+    <li><b>低</b><span>保留抗锯齿，渲染精度 0.9×，3 盏点光源</span></li>
+    <li><b>中</b><span>保留抗锯齿，渲染精度 1.0×，4 盏点光源</span></li>
+    <li><b>高</b><span>保留抗锯齿，渲染精度 1.6×，8 盏点光源并开启阴影</span></li>
+  </ul>
+  <p class="quality-hint">点一下档位即可切换，页面会自动刷新并保留当前位置。数字越小越流畅。</p>
+</dialog>

@@ -6,3 +6,14 @@ node_modules/
 data/
 *.zip
 
+
+.acl-recovery/
+*.key
+*.tar.gz
+model_detail/**/temp/
+model_detail/**/preview*/
+model_detail/**/before*/
+model_detail/**/test-club/
+model_detail/**/release/
+model_detail/**/shots/
+model_detail/v37_cafe/*.png

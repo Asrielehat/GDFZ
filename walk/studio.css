@@ -184,13 +184,22 @@ body:has(#notice[open]) :is(header,footer,#pad,#radar,#jump,#chat,#chat-toggle,#
 #admin-login[hidden],#admin-panel[hidden]{display:none!important}
 #admin label{font-size:13px;font-weight:700}
 #admin input,#admin textarea{width:100%;border:1px solid #d5dee6;border-radius:10px;padding:10px 12px;font:inherit;color:#17334c;background:#fff;user-select:text}
-#admin button[type=submit],#admin-players button,#admin-mutes button{border-radius:10px;padding:10px 12px;background:#1558c7;color:#fff;font-weight:700}
+#admin button[type=submit],#admin-players button,#admin-mutes button,#admin-feedback button{border-radius:10px;padding:10px 12px;background:#1558c7;color:#fff;font-weight:700}
 #admin-panel{display:grid;gap:16px;margin-top:4px}
 #admin-panel h3{margin:0 0 8px;font-size:15px}
 #admin-players,#admin-mutes{margin:0;padding:0;list-style:none;display:grid;gap:8px;max-height:22vh;overflow:auto}
 #admin-players li,#admin-mutes li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:#eef3f6}
 #admin-players button,#admin-mutes button{padding:6px 10px;font-size:13px}
 #admin-mutes button{background:#8a4b32}
+#admin-feedback-count{font-weight:600;color:#64748c}
+#admin-feedback{margin:0;padding:0;list-style:none;display:grid;gap:8px;max-height:32vh;overflow:auto}
+#admin-feedback li{padding:10px 12px;border-radius:10px;background:#eef3f6}
+#admin-feedback .feedback-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+#admin-feedback .feedback-head b{font-size:14px;overflow-wrap:anywhere}
+#admin-feedback time{flex:none;color:#64748c;font-size:12px}
+#admin-feedback .feedback-content{margin:0 0 8px;font-size:13px;line-height:1.6;color:#2b425b;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+#admin-feedback .feedback-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#64748c;font-size:12px}
+#admin-feedback button{padding:6px 10px;font-size:13px;background:#8a4b32}
 #admin .empty{color:#64748c;font-size:13px}
 @media(max-width:760px){
   #shout{top:136px;padding:10px 12px;gap:8px}

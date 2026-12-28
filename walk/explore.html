@@ -1,0 +1,23 @@
+<style>
+#tags .self-name{box-shadow:inset 0 0 0 1px #ffffff70}
+#tags b{font-weight:600}
+.admin-name{color:#ffd568;font-weight:800}
+@supports (background-clip:text) {
+ .admin-name,#chat-log b.admin-name{
+  background:linear-gradient(95deg,#ffb994,#ffe981,#87ffbf,#7eeaff,#cbc1ff,#ffacd4);
+  background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none;
+ }
+ #user.admin-name{
+  background-image:linear-gradient(95deg,#bc3535,#995000,#08754e,#065ab1,#7234a8,#a52c68)
+ }
+}
+@media(forced-colors:active){.admin-name,#chat-log b.admin-name{color:CanvasText;background:none}}
+#view[data-captured]{cursor:none!important}
+#tags span[data-title]::before{content:attr(data-title);display:block;color:#ffda79;text-align:center;font-size:11px;line-height:16px}
+#confiscate,#phoneNote{position:fixed;left:50%;transform:translateX(-50%);bottom:24%;z-index:12;background:#103044ed;border:1px solid #a7eee5;color:white;border-radius:24px;padding:12px 19px;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 3px 12px #122e4233}
+#phoneNote{pointer-events:none;bottom:auto;top:22%;border:none}
+#confiscate kbd{color:#103044;background:#d1fff1;border-radius:5px;padding:2px 6px;margin-right:6px}
+@media(pointer:coarse){#confiscate kbd{display:none}}
+</style>
+<button id="confiscate" type="button" hidden><kbd>E</kbd>没收手机</button>
+<div id="phoneNote" role="status" hidden></div>

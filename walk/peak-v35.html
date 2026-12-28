@@ -1,0 +1,19 @@
+<style>
+#peak{position:fixed;z-index:13;bottom:84px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(94vw,480px);border-radius:17px;padding:12px 18px;text-align:center;color:#fff;background:linear-gradient(120deg,#103c40f5,#10283af5);box-shadow:0 6px 28px #081c3540;border:1px solid #fff4;font-size:14px;pointer-events:auto}
+#peak small{color:#a0eee1;font-size:12px;letter-spacing:1px}#peak strong{font-size:16px}
+#peak p{margin:5px 0;line-height:1.5}#peak button{margin:4px 3px 0;padding:9px 15px;border-radius:11px;background:#fff1;color:white;font-weight:700;touch-action:manipulation}
+#peak button:first-child{background:#ffd178;color:#122f36}#peak button:hover{box-shadow:inset 0 0 0 2px #fff9}
+#peak meter[hidden]{display:none}#peak .arrows button:not(:last-child){min-width:55px;background:#eef6f5;color:#103c40;font-size:17px}
+#peak meter{display:block;width:100%;height:10px;margin-top:4px;accent-color:#ffd178}
+body:has(dialog[open]) #peak,body[data-peak] footer,body[data-peak] #radar,body[data-peak="climb"] :is(#jump,#pad),body[data-peak="quiz"] :is(#jump,#pad){display:none!important}
+body[data-peak] #peak{bottom:18px}
+@media(max-width:760px),(max-height:540px){#peak{bottom:128px;padding:8px 12px;font-size:12px}#peak strong{font-size:14px}#peak button{padding:8px 11px}body[data-peak="rope"] #peak{bottom:128px}body[data-peak] #daytime-panel{display:none}}
+@media(max-height:500px){#peak,body[data-peak="rope"] #peak{bottom:8px;max-width:54vw}#peak p{margin:2px}}
+body[data-peak="summit"] #jump{display:none!important}
+body[data-peak="summit"] #peak{padding:8px 14px;bottom:22px}
+body[data-peak="summit"] #peak p{margin:3px 0;font-size:12px}
+@media(max-width:760px),(max-height:540px){
+  body[data-peak="summit"] #peak{left:auto;right:10px;transform:none;max-width:calc(100vw - 152px);padding:7px 8px}
+}
+</style>
+<div id="peak" hidden><strong></strong>　<small></small><meter min="0" max="1" value="0"></meter><p></p><div></div></div>
